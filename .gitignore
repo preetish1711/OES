@@ -1,0 +1,17 @@
+# Compiled Java classes
+build/
+
+# Node modules
+OES_Web/node_modules/
+
+# Environment files (contain secrets)
+OES_Web/.env
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
