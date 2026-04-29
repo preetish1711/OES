@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  web:
+    build: 
+      context: ./OES_Web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      # Connects to the 'db' service using the internal Docker network.
+      # Because auth is enabled, we pass the credentials.
+      - MONGODB_URI=mongodb://admin:admin_password_123@db:27017/oes_db?authSource=admin
+      - PORT=3000
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017" # Exposes MongoDB to the host so the Java app can connect remotely
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin_password_123
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:

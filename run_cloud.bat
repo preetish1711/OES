@@ -5,7 +5,7 @@ echo ============================================
 echo.
 
 :: Set your MongoDB Atlas URI here (replace with your actual Atlas connection string)
-set MONGODB_URI=mongodb+srv://oes_admin:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+set MONGODB_URI=mongodb://?authSource=admin:admin_password_123@16.170.224.69:27017/?authSource=admin
 
 echo Connecting to MongoDB Atlas...
 echo.
